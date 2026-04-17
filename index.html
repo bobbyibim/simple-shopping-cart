@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <h1>Mini Shop Cart</h1>
+    <h5>Your one-stop store</h5>
+   </header>
+
+   <section class="product-section">
+<h2>Products</h2>
+<div class="products">
+
+<div class="card">
+<img src="./image/sneakers-img-1.webp" alt="sneakers">
+<h4>Sneakers</h4>
+<p>$8000</p>
+<button onclick="addToCart('Sneakers', 8000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/headphones-img-2.webp" alt="Headphones">
+<h4>Headphones</h4>
+<p>$5000</p>
+<button onclick="addToCart('Headphones', 5000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/watch-img-3.webp" alt="watch">
+<h4>Watch</h4>
+<p>$6000</p>
+<button onclick="addToCart('Watch', 6000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/bag-img-4.webp" alt="Bag">
+<h4>Bag</h4>
+<p>$7000</p>
+<button onclick="addToCart('Bag', 7000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/phone-img-5.webp" alt="Phone">
+<h4>Phone</h4>
+<p>$1200</p>
+<button onclick="addToCart('Phone', 1200)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/cap-img-6.jpg" alt="Cap">
+<h4>Cap</h4>
+<p>$2000</p>
+<button onclick="addToCart('Cap', 2000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/backpack-img-6.webp" alt="Backpack">
+<h4>Backpack</h4>
+<p>$9000</p>
+<button onclick="addToCart('Backpack', 9000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/glasses-img-8.webp" alt="Glasses">
+<h4>Glasses</h4>
+<p>$3000</p>
+<button onclick="addToCart('Glasses', 3000)">Add</button>
+</div>
+
+<div class="card">
+<img src="./image/speakers-img-9.jpg" alt="Speaker">
+<h4>Speaker</h4>
+<p>$1500</p>
+<button onclick="addToCart('Speaker', 1500)">Add</button>
+</div>
+
+</div>
+   </section>
+
+
+   <section class="cart-section">
+<h2>Your Cart</h2>
+<div id="cart"></div>
+
+<div class="total">
+    Total:$ <span id="total">0</span>
+</div>
+   </section>
+
+
+   <footer>
+    <p>@ 2026 Mini Shop Built by Ibim With Love</p>
+   </footer>
+
+   <script>
+    let cart =[]
+function addToCart(name, price){
+    let item = cart.find(p=> p.name===name);
+
+    if(item){
+        item.qty++;
+    } else{
+        cart.push({name,price,qty:1})
+    }
+    renderCart();
+}
+
+function increaseQty(index) {
+    cart[index].qty++;
+    renderCart()
+}
+
+function decreaseQty(index) {
+  if(cart[index].qty > 1){
+    cart[index].qty--;
+  } else{
+    cart.splice(index, 1);
+  }
+  renderCart();
+}
+
+function renderCart() {
+    const cartDiv = document.getElementById("cart");
+    cartDiv.innerHTML=""
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        const div = document.createElement("div")
+        div.className = "cart-item";
+
+        div.innerHTML =`
+        <strong>${item.name}<strong/> - $ ${item.price}
+        <div class ="qty">
+        <button onclick="decreaseQty(${index})">-</button>
+        ${item.qty}
+        <button onclick="increaseQty(${index})">+</button>
+        </div>
+        `;
+        cartDiv.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+   </script>
+
+
+</body>
+</html>
