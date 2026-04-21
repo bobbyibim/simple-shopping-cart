@@ -90,6 +90,8 @@
 <div class="total">
     Total:$ <span id="total">0</span>
 </div>
+
+<button onclick="buyNow()" class="buy-btn">Buy now</button>
    </section>
 
 
@@ -148,6 +150,22 @@ function renderCart() {
     });
 
     document.getElementById("total").innerText = total;
+}
+
+function buyNow(){
+    if(cart.length===0){
+        alert("Your cart is empty");
+        return;
+    }
+    let total = 0;
+    cart.forEach(item=>{total+=item.price*item.qty;});
+    let confirmBuy = confirm("Total is $" + total + "Proceed to buy?");
+    if(confirmBuy){
+        alert("Purchase successfull!");
+
+        cart=[];
+        renderCart();
+    }
 }
    </script>
 
